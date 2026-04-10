@@ -60,28 +60,7 @@ app.use('/api/users', userRoutes);
 app.use('/api/notices', noticeRoutes);
 app.use('/api/teams', teamRoutes);
 
-// Health check endpoint
-app.get('/api/health', (req, res) => {
-  res.json({ 
-    status: 'OK', 
-    message: 'Server is running',
-    timestamp: new Date().toISOString(),
-    cors: {
-      origin: req.get('Origin'),
-      allowed: true
-    }
-  });
-});
-
-// CORS test endpoint
-app.get('/api/test-cors', (req, res) => {
-  res.json({ 
-    message: 'CORS is working!',
-    origin: req.get('Origin'),
-    headers: req.headers,
-    timestamp: new Date().toISOString()
-  });
-});
+const PORT = process.env.PORT || 8000;
 
 // Root endpoint
 app.get('/', (req, res) => {
